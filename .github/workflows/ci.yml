@@ -1,0 +1,14 @@
+name: CI
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  build-test:
+    runs-on: ubuntu-22.04
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: CXX=${{ matrix.cxx }} ./build.sh
+      - name: Test
+        run: ./build/test_mnemosyne
